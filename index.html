@@ -113,44 +113,43 @@
   </div>
 
   <script>
-const scriptURL = "https://script.google.com/macros/s/AKfycbx9b0-63XtqyTuZuEiAcM4CIIGS8o8UsuS9VVvFKuE7argarB7XeyXGcsFj_t-hvDm0/exec";
+  document.getElementById("tamuForm").addEventListener("submit", function(e) {
+    e.preventDefault();
 
-document.getElementById("tamuForm").addEventListener("submit", function(e) {
-  e.preventDefault();
+    const nama = document.getElementById("nama").value;
+    const instansi = document.getElementById("instansi").value;
+    const whatsapp = document.getElementById("whatsapp").value;
+    const tanggal = document.getElementById("tanggal").value;
 
-  const nama = document.getElementById("nama").value;
-  const instansi = document.getElementById("instansi").value;
-  const whatsapp = document.getElementById("whatsapp").value;
-  const tanggal = document.getElementById("tanggal").value;
+    const pesan =
+      "Terima kasih telah mengisi Buku Tamu SMAN 1 Magetan.\n\n" +
+      "Nama: " + nama + "\n" +
+      "Instansi: " + instansi + "\n" +
+      "Tanggal: " + tanggal;
 
-  const formData = new FormData();
-  formData.append("nama", nama);
-  formData.append("instansi", instansi);
-  formData.append("whatsapp", whatsapp);
-  formData.append("tanggal", tanggal);
-
-  const pesan =
-    "Terima kasih telah mengisi Buku Tamu SMAN 1 Magetan.\n\n" +
-    "Nama: " + nama + "\n" +
-    "Instansi: " + instansi + "\n" +
-    "Tanggal: " + tanggal;
-
-  fetch(scriptURL, {
-    method: "POST",
-    body: formData
-  })
-  .then(response => response.text())
-  .then(result => {
-    const wa = "https://wa.me/62" +
-      whatsapp.replace(/^0/, "") +
-      "?text=" + encodeURIComponent(pesan);
-    window.location.href = wa;
-  })
-  .catch(error => {
-    alert("Gagal mengirim data");
-    console.error(error);
+    fetch("https://script.google.com/macros/s/AKfycbx9b0-63XtqyTuZuEiAcM4CIIGS8o8UsuS9VVvFKuE7argarB7XeyXGcsFj_t-hvDm0/exec", {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body:
+        "nama=" + encodeURIComponent(nama) +
+        "&instansi=" + encodeURIComponent(instansi) +
+        "&whatsapp=" + encodeURIComponent(whatsapp) +
+        "&tanggal=" + encodeURIComponent(tanggal)
+    })
+    .then(() => {
+      const wa =
+        "https://wa.me/62" +
+        whatsapp.replace(/^0/, "") +
+        "?text=" + encodeURIComponent(pesan);
+      window.open(wa, "_blank");
+    })
+    .catch(() => {
+      alert("Gagal mengirim data");
+    });
   });
-});
 </script>
 
 
