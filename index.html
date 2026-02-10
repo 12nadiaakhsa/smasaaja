@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+ 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #0a0a0a;
+      background-image:
+        linear-gradient(to bottom, rgba(0,255,255,.1) 1px, transparent 1px),
+        linear-gradient(to right, rgba(0,255,255,.1) 1px, transparent 1px);
+      background-size: 40px 40px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Inter, sans-serif;
+    }
+
+    .neon-card {
+      background: rgba(15,15,15,.9);
+      border: 2px solid #00f2ff;
+      box-shadow: 0 0 15px #00f2ff, inset 0 0 10px #00f2ff;
+      border-radius: 25px;
+    }
+
+    input {
+      background: rgba(255,255,255,.05);
+      border: 1px solid #333;
+      color: #00f2ff;
+    }
+
+    input:focus {
+      border-color: #00f2ff;
+      box-shadow: 0 0 10px #00f2ff;
+      outline: none;
+    }
+
+    label {
+      color: #00f2ff;
+      text-shadow: 0 0 5px #00f2ff;
+    }
+
+    .btn-neon {
+      background: transparent;
+      border: 2px solid #00f2ff;
+      color: #00f2ff;
+      box-shadow: 0 0 10px #00f2ff;
+    }
+
+    .btn-neon:hover {
+      background: #00f2ff;
+      color: #000;
+      box-shadow: 0 0 30px #00f2ff;
+    }
+
+    .logo-glow {
+      filter: drop-shadow(0 0 8px #00f2ff);
+    }
+  </style>
+</head>
+
+<body class="p-4">
+
+  <div class="neon-card p-8 max-w-md w-full">
+    <div class="text-center mb-8">
+      <img src="https://lh3.googleusercontent.com/d/176ilAa8TK_PKhIHrq3k1aUf-GPsNnIKR"
+           class="w-[150px] mx-auto mb-4 logo-glow">
+
+      <h2 class="text-2xl font-black text-cyan-400">SMASA DIGITAL GUEST</h2>
+    </div>
+
+    <form id="tamuForm">
+      <div class="space-y-5">
+
+        <div>
+          <label class="text-xs font-bold">Nama Lengkap</label>
+          <input type="text" id="nama" required class="w-full rounded-xl px-4 py-3">
+        </div>
+
+        <div>
+          <label class="text-xs font-bold">Instansi</label>
+          <input type="text" id="instansi" required class="w-full rounded-xl px-4 py-3">
+        </div>
+
+        <div>
+          <label class="text-xs font-bold">WhatsApp</label>
+          <input type="number" id="whatsapp" required class="w-full rounded-xl px-4 py-3" placeholder="08xxxx">
+        </div>
+
+        <div>
+          <label class="text-xs font-bold">Tanggal</label>
+          <input type="date" id="tanggal" required class="w-full rounded-xl px-4 py-3">
+        </div>
+
+      </div>
+
+      <button type="submit"
+              class="btn-neon w-full mt-8 py-4 rounded-xl font-black flex justify-center gap-3">
+        <i class="fab fa-whatsapp"></i>
+        KIRIM DATA & CHAT
+      </button>
+    </form>
+
+    <p class="text-[9px] text-center text-gray-500 mt-6">
+      SMAN 1 MAGETAN NEON SYSTEM
+    </p>
+  </div>
+
+  <script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbx9b0-63XtqyTuZuEiAcM4CIIGS8o8UsuS9VVvFKuE7argarB7XeyXGcsFj_t-hvDm0/exec";
+
+document.getElementById("tamuForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nama = document.getElementById("nama").value;
+  const instansi = document.getElementById("instansi").value;
+  const whatsapp = document.getElementById("whatsapp").value;
+  const tanggal = document.getElementById("tanggal").value;
+
+  const formData = new FormData();
+  formData.append("nama", nama);
+  formData.append("instansi", instansi);
+  formData.append("whatsapp", whatsapp);
+  formData.append("tanggal", tanggal);
+
+  const pesan =
+    "Terima kasih telah mengisi Buku Tamu SMAN 1 Magetan.\n\n" +
+    "Nama: " + nama + "\n" +
+    "Instansi: " + instansi + "\n" +
+    "Tanggal: " + tanggal;
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: formData
+  })
+  .then(response => response.text())
+  .then(result => {
+    const wa = "https://wa.me/62" +
+      whatsapp.replace(/^0/, "") +
+      "?text=" + encodeURIComponent(pesan);
+    window.location.href = wa;
+  })
+  .catch(error => {
+    alert("Gagal mengirim data");
+    console.error(error);
+  });
+});
+</script>
+
+
+</body>
+</html>
